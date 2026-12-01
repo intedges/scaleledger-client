@@ -1,0 +1,20 @@
+name: Run tests
+
+on:
+  push:
+    branches: ['**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ${{ vars.ACTIONS_RUNNER_OVERRIDE || 'self-hosted' }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v10.4.0
+      - name: Run unit tests
+        run: uv run --locked python -W error -m unittest discover -v
